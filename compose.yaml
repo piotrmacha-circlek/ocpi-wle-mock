@@ -1,0 +1,24 @@
+services:
+  ocpi-wle-mock:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      BASE_URL: https://ocpi-wle-mock.piotrmacha.pl
+    networks:
+      - default
+  caddy:
+    image: caddy:latest
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+    networks:
+      - default
+    links:
+      - ocpi-wle-mock
+
+networks:
+  default:
+    driver: bridge

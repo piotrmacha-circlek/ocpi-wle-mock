@@ -1,0 +1,3 @@
+ocpi-wle-mock.piotrmacha.pl {
+    reverse_proxy ocpi-wle-mock:3000
+}
